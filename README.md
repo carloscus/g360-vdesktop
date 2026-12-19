@@ -299,7 +299,7 @@ quit = alt+ctrl+shift+q
 | `src/config.rs` | Lectura y parseo del INI de configuracion |
 | `src/tray.rs` | Icono de bandeja, menu contextual y recovery tras `TaskbarCreated` |
 | `src/app.rs` | Ciclo de vida, message loop y WndProc |
-| `src/bin/virgo.rs` | El ejecutable delgado: punto de entrada y `--selftest` |
+| `src/bin/vdesktop.rs` | El ejecutable delgado: punto de entrada y `--selftest` |
 
 La logica de negocio **no** depende de Win32: se prueba con un SO simulado
 implementando el trait `Os` (`FakeOs`, en `src/desktops.rs`), por eso los tests
