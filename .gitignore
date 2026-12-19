@@ -1,0 +1,21 @@
+# Build artifacts
+*.o
+*.obj
+*.res
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.a
+
+# Build output (solo en la raiz del repo)
+/build/
+/out/
+/bin/
+/target/
+
+# Editors / IDE
+.vscode/
+.idea/
+*.user

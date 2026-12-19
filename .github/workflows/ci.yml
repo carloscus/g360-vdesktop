@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+    branches: [main, feat/g360-vdesktop]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: instalar toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add x86_64-pc-windows-msvc
+          rustup target add i686-pc-windows-msvc
+      - name: verificar (fmt + clippy + tests x64/x86 + build + PE + audit)
+        run: pwsh ./scripts/verify.ps1 -SkipSmoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vdesktop-x64
+          path: target/x86_64-pc-windows-msvc/release/vdesktop.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vdesktop-x86
+          path: target/i686-pc-windows-msvc/release/vdesktop.exe
